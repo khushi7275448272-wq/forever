@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hey Love 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: linear-gradient(135deg, #ff7eb3, #ff758c);
+      color: #ffffff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 2.5rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 20px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      padding: 16px 34px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      background: #ffffff;
+      color: #ff4f7b;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      display: none;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .popup-content {
+      background: #ffffff;
+      color: #ff4f7b;
+      padding: 30px;
+      border-radius: 24px;
+      max-width: 350px;
+      width: 100%;
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 18px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    footer {
+      margin: 60px 0 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hey my love 💕</h1>
+  <p>
+    From the moment you came into my life,<br>
+    everything became brighter ✨
+  </p>
+
+  <button class="btn" onclick="openLove()">Will you be my Valentine? ❤️</button>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>YAYYY 🥰</h2>
+      <p>
+        You make my heart smile every single day.<br>
+        I love you endlessly 💖
+      </p>
+      <button class="btn" onclick="closeLove()">Close 💋</button>
+    </div>
+  </div>
+
+  <footer>
+    Made with love just for you 💗
+  </footer>
+
+  <script>
+    function openLove() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closeLove() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    // Floating hearts animation
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 300);
+  </script>
+
+</body>
+</html>
